@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Medical Store Disclosure Portal — Demo</title>
+  <meta name="description" content="Sample mobile-first public disclosure website for UP retail medical stores and hospital pharmacies." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sales Demo Switcher Bar (hidden when 'Hide' is clicked or on real stores) -->
+  <div class="demo-bar" id="demoBar">
+    <div class="container demo-bar-inner">
+      <div class="demo-tag">
+        <span class="demo-dot"></span>
+        <span id="demoBarText">DEMO PREVIEW — नमूना वेबसाइट (काल्पनिक डेटा)</span>
+      </div>
+      <div class="demo-actions">
+        <div class="pill-switch" role="group" aria-label="Switch plan demo">
+          <button type="button" data-mode="retail" class="active">Retail Store (₹4,999)</button>
+          <button type="button" data-mode="hospital">Hospital Pharmacy (₹9,999)</button>
+        </div>
+        <button type="button" class="demo-hide-btn" id="hideDemoBtn">Hide</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="brand-group">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+          </div>
+          <div style="min-width:0">
+            <h1 class="brand-title" id="headerTitle">Shri Ganesh Medical Store</h1>
+            <p class="brand-sub" id="headerSub">श्री गणेश मेडिकल स्टोर • Lucknow</p>
+          </div>
+        </div>
+        <div class="header-controls">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" data-lang="both" class="active">हिं+EN</button>
+            <button type="button" data-lang="hi">हिं</button>
+            <button type="button" data-lang="en">EN</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-btn active" data-tab="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+          <span data-i18n="navHome">होम / Home</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="licence">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg>
+          <span data-i18n="navLicence">लाइसेंस व फार्मासिस्ट / Licence</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="stock">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          <span data-i18n="navStock">दवा स्टॉक / Stock</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="qr">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>
+          <span data-i18n="navQr">काउंटर QR पोस्टर / QR Poster</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <!-- Top Status Ribbon -->
+      <div class="disclosure-ribbon">
+        <div id="ribbonText">
+          <strong data-i18n="ribbonLabel">साप्ताहिक स्टॉक अपडेट / Weekly Stock Update:</strong>
+          <span id="lastUpdatedBadge">28 Dec 2026</span>
+        </div>
+        <span class="status-chip ok" id="planChip">● Basic / Domain Plan</span>
+      </div>
+
+      <!-- TAB 1: HOME -->
+      <section class="tab-panel active" id="tab-home">
+        <div class="hero-card">
+          <div class="hero-top">
+            <div>
+              <div class="hero-badges">
+                <span class="hero-badge demo" id="heroDemoBadge">DEMO DATA • नमूना</span>
+                <span class="hero-badge" id="heroInfoOnly">Information-Only Portal • कोई ऑनलाइन बिक्री नहीं</span>
+              </div>
+              <h2 id="heroStoreName">Shri Ganesh Medical Store</h2>
+              <p class="hero-hi" id="heroStoreHi">श्री गणेश मेडिकल स्टोर</p>
+            </div>
+          </div>
+
+          <div class="hero-meta">
+            <div class="hero-meta-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span id="heroAddress"></span>
+            </div>
+            <div class="hero-meta-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span id="heroHours"></span>
+            </div>
+            <div class="hero-meta-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 4v5c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z"/></svg>
+              <span id="heroLicenceLine"></span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-white" id="callBtn" href="tel:+919800000000">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.86.3 1.7.54 2.51a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.57-1.11a2 2 0 0 1 2.11-.45c.81.24 1.65.42 2.51.54A2 2 0 0 1 22 16.92z"/></svg>
+              <span data-i18n="btnCall">कॉल करें / Call</span>
+            </a>
+            <a class="btn btn-wa" id="waBtn" href="https://wa.me/919800000000" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span data-i18n="btnWhatsApp">व्हाट्सऐप / WhatsApp</span>
+            </a>
+            <a class="btn btn-ghost-white" id="mapBtn" href="#" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span data-i18n="btnMap">मैप देखें / Directions</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick KPI Summary -->
+        <div class="grid-4">
+          <div class="card kpi-card">
+            <span class="kpi-label" data-i18n="kpiTotal">कुल सूचीबद्ध दवाएं / Listed</span>
+            <span class="kpi-val" id="kpiTotalVal">0</span>
+            <span class="kpi-sub" id="kpiTotalSub">Weekly updated</span>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label" data-i18n="kpiInStock">उपलब्ध / In Stock</span>
+            <span class="kpi-val" style="color:var(--ok-text)" id="kpiInVal">0</span>
+            <span class="kpi-sub" data-i18n="kpiInSub">Available at counter</span>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label" data-i18n="kpiLow">कम स्टॉक / Low Stock</span>
+            <span class="kpi-val" style="color:var(--warn-text)" id="kpiLowVal">0</span>
+            <span class="kpi-sub" data-i18n="kpiLowSub">Confirm on call</span>
+          </div>
+          <div class="card kpi-card">
+            <span class="kpi-label" data-i18n="kpiPharm">पंजीकृत फार्मासिस्ट</span>
+            <span class="kpi-val" style="font-size:15px; padding-top:4px" id="kpiPharmReg">-</span>
+            <span class="kpi-sub" id="kpiPharmName">-</span>
+          </div>
+        </div>
+
+        <!-- Home 2-column summary -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <h3 class="section-title" data-i18n="homeLicTitle">लाइसेंस एवं फार्मासिस्ट / Licence Snapshot</h3>
+                <p class="section-sub" data-i18n="homeLicSub">सार्वजनिक सत्यापन हेतु प्रमुख विवरण</p>
+              </div>
+              <button type="button" class="text-link" data-goto="licence" data-i18n="viewAll">पूरा देखें →</button>
+            </div>
+            <div class="info-list" id="homeLicenceSnapshot"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <h3 class="section-title" data-i18n="homeStockTitle">प्रमुख दवाएं (नमूना) / Quick Stock Check</h3>
+                <p class="section-sub" data-i18n="homeStockSub">पूरी सूची खोजने के लिए स्टॉक टैब खोलें</p>
+              </div>
+              <button type="button" class="text-link" data-goto="stock" data-i18n="viewFullStock">सभी दवाएं →</button>
+            </div>
+            <div class="info-list" id="homeStockPreview"></div>
+          </div>
+        </div>
+
+        <!-- Contact & Hours Card -->
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h3 class="section-title" data-i18n="contactTitle">संपर्क और काउंटर QR / Contact &amp; Counter QR</h3>
+              <p class="section-sub" data-i18n="contactSub">दुकान के बिलिंग काउंटर पर लगाने के लिए प्रिंट-रेडी QR पोस्टर तैयार है</p>
+            </div>
+            <button type="button" class="btn btn-primary" data-goto="qr" data-i18n="openQrBtn">QR पोस्टर देखें / Print QR</button>
+          </div>
+          <div class="grid-2" style="margin-bottom:0">
+            <div class="info-list" id="contactLeft"></div>
+            <div class="info-list" id="contactRight"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: LICENCE & PHARMACIST -->
+      <section class="tab-panel" id="tab-licence">
+        <div class="grid-2">
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <h3 class="section-title" data-i18n="licHeading">ड्रग लाइसेंस विवरण / Drug Licence Details</h3>
+                <p class="section-sub" data-i18n="licSub">फॉर्म 20 एवं फॉर्म 21 — सार्वजनिक सूचना</p>
+              </div>
+            </div>
+            <div id="licencesContainer"></div>
+          </div>
+
+          <div class="card">
+            <div class="section-head">
+              <div>
+                <h3 class="section-title" data-i18n="pharmHeading">योग्य पंजीकृत फार्मासिस्ट / Registered Pharmacist</h3>
+                <p class="section-sub" data-i18n="pharmSub">UP Pharmacy Council पंजीकरण विवरण</p>
+              </div>
+            </div>
+            <div class="pharmacist-box" id="pharmacistBox"></div>
+            <p style="font-size:12px; color:var(--text-light); margin:14px 0 0;">
+              * <span data-i18n="consentNote">फार्मासिस्ट की फोटो और पंजीकरण विवरण केवल लिखित सहमति से प्रकाशित किए जाते हैं।</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h3 class="section-title" data-i18n="holderHeading">लाइसेंसधारक एवं परिसर विवरण / Licensee &amp; Premises</h3>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-bottom:0">
+            <div class="info-list" id="licenseeInfo"></div>
+            <div class="info-list" id="premisesInfo"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: STOCK & PRICES -->
+      <section class="tab-panel" id="tab-stock">
+        <div class="card">
+          <div class="section-head">
+            <div>
+              <h3 class="section-title" id="stockSectionTitle">दवा स्टॉक सूची / Weekly Medicine Stock</h3>
+              <p class="section-sub" id="stockSectionSub">साप्ताहिक अपडेटेड • खोजने के लिए दवा या साल्ट का नाम लिखें</p>
+            </div>
+            <button type="button" class="btn btn-outline" id="downloadCsvBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="exportCsv">CSV डाउनलोड</span>
+            </button>
+          </div>
+
+          <div class="hospital-note" id="hospitalPriceNote" style="display:none">
+            <strong data-i18n="hospNoteTitle">हॉस्पिटल प्राइस ट्रांसपेरेंसी / Hospital Price Transparency:</strong>
+            <span data-i18n="hospNoteBody">प्रत्येक दवा के लिए निर्माता (Manufacturer), जेनेरिक/साल्ट, खरीद मूल्य (PTR) और रोगी बिक्री मूल्य (PTC) दिखाया गया है।</span>
+          </div>
+
+          <div class="stock-toolbar">
+            <div class="search-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="stockSearch" class="search-input" placeholder="Search medicine, generic salt, or company... (उदा. Dolo, Paracetamol)" />
+            </div>
+            <select id="categoryFilter" class="filter-select" aria-label="Filter by category">
+              <option value="all">All Categories / सभी श्रेणी</option>
+              <option value="Tablet">Tablet / टैबलेट</option>
+              <option value="Syrup">Syrup / सिरप</option>
+              <option value="Injection">Injection / इंजेक्शन</option>
+              <option value="General">General / सामान्य</option>
+            </select>
+            <div style="font-size:12.5px; color:var(--text-muted); font-weight:700" id="stockCountLabel">0 items</div>
+          </div>
+
+          <div class="chip-row" id="statusChips">
+            <button type="button" class="filter-chip active" data-status="all" data-i18n="chipAll">सभी / All</button>
+            <button type="button" class="filter-chip" data-status="in_stock" data-i18n="chipIn">उपलब्ध / In Stock</button>
+            <button type="button" class="filter-chip" data-status="low_stock" data-i18n="chipLow">कम स्टॉक / Low</button>
+            <button type="button" class="filter-chip" data-status="out_of_stock" data-i18n="chipOut">अनुपलब्ध / Out</button>
+          </div>
+
+          <!-- Desktop Table -->
+          <div class="desktop-table-wrap table-scroll">
+            <table class="stock-table" id="stockTable">
+              <thead id="stockTableHead"></thead>
+              <tbody id="stockTableBody"></tbody>
+            </table>
+          </div>
+
+          <!-- Mobile Cards -->
+          <div class="mobile-stock-list" id="mobileStockList"></div>
+
+          <div class="empty-state" id="stockEmpty" style="display:none">
+            <span data-i18n="noMatch">कोई दवा नहीं मिली। कृपया दूसरा नाम या फ़िल्टर आज़माएं। / No medicines matched your search.</span>
+          </div>
+
+          <p style="font-size:12px; color:var(--text-light); margin:14px 0 0;">
+            * <span id="stockFootnote"></span>
+          </p>
+        </div>
+      </section>
+
+      <!-- TAB 4: QR POSTER -->
+      <section class="tab-panel" id="tab-qr">
+        <div class="qr-layout">
+          <div class="card qr-controls-card no-print">
+            <h3 class="section-title" style="margin-bottom:6px" data-i18n="qrCtrlTitle">काउंटर QR पोस्टर सेटिंग्स</h3>
+            <p class="section-sub" style="margin-bottom:16px" data-i18n="qrCtrlSub">बिलिंग काउंटर पर लगाने के लिए A4 या A5 प्रिंट-रेडी स्टैंडी</p>
+
+            <div class="field-group">
+              <label for="qrUrlInput" data-i18n="qrUrlLabel">वेबसाइट लिंक (QR में खुलेगा) / Target URL</label>
+              <input type="url" id="qrUrlInput" placeholder="https://yourstore.yourbrand.in" />
+            </div>
+
+            <div class="field-group">
+              <label data-i18n="qrSizeLabel">पेपर साइज़ / Poster Size</label>
+              <div class="chip-row" style="margin-bottom:0">
+                <button type="button" class="filter-chip active" data-poster-size="a4">A4 Standee</button>
+                <button type="button" class="filter-chip" data-poster-size="a5">A5 Counter</button>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="printPosterBtn" style="width:100%; margin-top:8px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span data-i18n="printBtn">प्रिंट / PDF सेव करें (Print QR)</span>
+            </button>
+
+            <p style="font-size:11.5px; color:var(--text-light); margin:12px 0 0;">
+              💡 <span data-i18n="qrTip">Tip: प्रिंट करने के बाद 2–3 अलग फ़ोन से QR स्कैन करके टेस्ट करें और लैमिनेट कराकर कैश काउंटर पर लगाएं।</span>
+            </p>
+          </div>
+
+          <!-- Printable Standee -->
+          <div class="poster-frame" id="posterFrame">
+            <div class="poster-kicker" id="posterKicker">Public Information Portal • जन सूचना पोर्टल</div>
+            <h2 class="poster-store" id="posterStoreEn">Shri Ganesh Medical Store</h2>
+            <p class="poster-store-hi" id="posterStoreHi">श्री गणेश मेडिकल स्टोर</p>
+            <p class="poster-addr" id="posterAddr"></p>
+
+            <div class="qr-box" id="qrCodeBox"></div>
+
+            <p class="poster-scan-cta" data-i18n="posterCta">लाइसेंस, फार्मासिस्ट और साप्ताहिक स्टॉक देखने के लिए स्कैन करें</p>
+            <p class="poster-scan-sub">Scan with any phone camera to view Drug Licence, Pharmacist &amp; Weekly Stock</p>
+
+            <div class="poster-url-box" id="posterUrlDisplay">https://stunninghacker.github.io/medical-store-demo/</div>
+
+            <div class="poster-meta-grid">
+              <div>
+                <span>Drug Licence (Form 20)</span>
+                <strong id="posterLicNo">DEMO-UP-LKO-20-001234</strong>
+              </div>
+              <div>
+                <span>Pharmacist Reg. No.</span>
+                <strong id="posterPharmReg">DEMO-UPPC-84219</strong>
+              </div>
+            </div>
+
+            <p class="poster-footer">
+              Information-only portal • No online medicine sale • Stock updated weekly
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="disclaimer-box">
+        <strong data-i18n="discTitle">डिस्क्लेमर / Disclaimer:</strong>
+        <span data-i18n="discText">यह वेबसाइट केवल सार्वजनिक सूचना (लाइसेंस, फार्मासिस्ट एवं साप्ताहिक स्टॉक जानकारी) के लिए है। यहाँ कोई ऑनलाइन दवा बिक्री, प्रिस्क्रिप्शन अपलोड या मरीज़ डेटा संग्रह नहीं किया जाता। स्टॉक व मूल्य की सटीकता स्टोर संचालक की ज़िम्मेदारी है। / This is an information-only portal. No online medicine sales, prescription handling, or patient data collection occurs on this site. Stock and price accuracy is the responsibility of the store owner.</span>
+      </div>
+      <div class="footer-bottom">
+        <span id="footerStore">© 2026 Shri Ganesh Medical Store (Demo)</span>
+        <span>Demo Template • Hosted on static web (Fast &amp; HTTPS)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button type="button" class="active" data-tab="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" data-tab="licence">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg>
+      <span>Licence</span>
+    </button>
+    <button type="button" data-tab="stock">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <span>Stock</span>
+    </button>
+    <button type="button" data-tab="qr">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>
+      <span>QR</span>
+    </button>
+  </nav>
+
+  <!-- Lightweight QR library (gracefully falls back when offline) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js" defer></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
